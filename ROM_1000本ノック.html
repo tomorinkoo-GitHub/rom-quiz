@@ -120,7 +120,7 @@
   <p class="subtitle">さん、準備はいいですか？</p>
   <div class="step-cards">
     <div class="step-card s1"><div class="slabel">STEP 1</div><div class="stitle">15連続正解</div><div class="sdesc">関節名と運動方向を同時入力。ミスしたら0に戻る。</div></div>
-    <div class="step-card s2"><div class="slabel">STEP 2</div><div class="stitle">80%合格</div><div class="sdesc">参考可動域・基本軸・移動軸を答える。15問中12問正解で卒業。</div></div>
+    <div class="step-card s2"><div class="slabel">STEP 2</div><div class="stitle">80%合格</div><div class="sdesc">参考可動域を答える。15問中12問正解で卒業。</div></div>
   </div>
   <button class="start-btn" onclick="startStep1()">STEP 1 スタート →</button>
 </div>
@@ -500,14 +500,12 @@ function updateS2Dots(){
 }
 function showS2Q(){
   const q=s2Questions[s2Current];
-  const types=['rom','base_axis','move_axis'];
-  const labels={rom:'参考可動域',base_axis:'基本軸',move_axis:'移動軸'};
-  const type=types[Math.floor(Math.random()*types.length)];q._type=type;
+  q._type='rom';
   document.getElementById('s2Img').src=IMAGES[q.img];
   document.getElementById('s2Badge').textContent=NUMS[q.num-1]||q.num;
   document.getElementById('s2Question').innerHTML=
-    '<span style="color:#c9a84c;">'+q.part+'</span>　<span class="qnum">'+(NUMS[q.num-1]||q.num)+'</span>　'+q.direction+'<br>の「<strong>'+labels[type]+'</strong>」は？';
-  document.getElementById('s2InputLabel').textContent=labels[type];
+    '<span style="color:#c9a84c;">'+q.part+'</span>　<span class="qnum">'+(NUMS[q.num-1]||q.num)+'</span>　'+q.direction+'<br>の「<strong>参考可動域</strong>」は？';
+  document.getElementById('s2InputLabel').textContent='参考可動域';
   const inp=document.getElementById('s2Input');
   inp.value='';inp.disabled=false;inp.className='answer-input';
   document.getElementById('s2ConfirmBtn').disabled=false;
@@ -522,8 +520,7 @@ function submitS2(){
   const val=inp.value.trim();if(!val)return;
   inp.disabled=true;document.getElementById('s2ConfirmBtn').disabled=true;
   const correct=q[q._type];
-  const ok=isMatchStep2(val,correct,q._type);
-  const labels={rom:'参考可動域',base_axis:'基本軸',move_axis:'移動軸'};
+  const ok=isMatchStep2(val,correct,'rom');
   const fb=document.getElementById('s2Feedback');fb.style.display='block';
   if(ok){
     inp.classList.add('correct');fb.className='feedback correct';
@@ -531,7 +528,7 @@ function submitS2(){
   } else {
     inp.classList.add('wrong');fb.className='feedback wrong';
     fb.textContent='✗ 正解は「'+correct+'」';
-    s2WrongList.push({q,answer:correct,chosen:val,type:labels[q._type]});s2Results.push('ng');
+    s2WrongList.push({q,answer:correct,chosen:val,type:'参考可動域'});s2Results.push('ng');
   }
   updateS2Dots();
   document.getElementById('s2NextBtn').style.display='block';
