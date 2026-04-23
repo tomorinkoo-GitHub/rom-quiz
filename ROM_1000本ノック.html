@@ -122,7 +122,8 @@
     <div class="step-card s1"><div class="slabel">STEP 1</div><div class="stitle">15連続正解</div><div class="sdesc">関節名と運動方向を同時入力。ミスしたら0に戻る。</div></div>
     <div class="step-card s2"><div class="slabel">STEP 2</div><div class="stitle">80%合格</div><div class="sdesc">参考可動域を答える。15問中12問正解で卒業。</div></div>
   </div>
-  <button class="start-btn" onclick="startStep1()">STEP 1 スタート →</button>
+  <button class="start-btn" onclick="startStep1()">STEP 1 から始める →</button>
+  <button class="start-btn" style="margin-top:10px;background:linear-gradient(135deg,#c9a84c,#f0d070);color:#1a1000;" onclick="startStep2()">STEP 2 から始める →</button>
 </div>
 
 <div id="step1Screen" class="screen">
@@ -558,9 +559,7 @@ function showDiploma(step1Only){
     '<div class="d-row"><span>STEP 1 ミス回数</span><span class="d-val">'+s1Mistakes+'回</span></div>'+s2row;
 }
 function goHome(){
-  showScreen('nameScreen');
-  document.getElementById('nameInput').value='';
-  document.getElementById('nameStartBtn').classList.remove('ready');
+  showScreen('startScreen');
 }
 </script>
 </body>
