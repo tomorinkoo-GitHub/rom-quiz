@@ -350,7 +350,7 @@ const STREAK_MSGS=['15連続正解でSTEP2へ！','いい感じ！続けよう�
   '残り4問...！','残り3問...！！','あと2問...!!!','ラスト1問！！！！'];
 
 let studentName='';
-let s1Streak=0,s1Total=0,s1Mistakes=0,s1Pool=[];
+let s1Streak=0,s1Total=0,s1Mistakes=0,s1Questions=[],s1Current=0;
 let s2Questions=[],s2Current=0,s2Correct=0,s2WrongList=[],s2Results=[];
 
 function showScreen(id){
@@ -377,7 +377,7 @@ function shuffle(a){
 
 // ===== STEP 1 =====
 function startStep1(){
-  s1Streak=0;s1Total=0;s1Mistakes=0;s1Pool=shuffle([...ALL_Q]);
+  s1Streak=0;s1Total=0;s1Mistakes=0;s1Questions=shuffle([...ALL_Q]);s1Current=0;
   showScreen('step1Screen');buildDots();showS1Q();
 }
 function buildDots(){
@@ -399,13 +399,11 @@ function updateDots(){
   document.getElementById('s1MistakeTxt').textContent='ミス: '+s1Mistakes+'回';
 }
 function showS1Q(){
-  if(s1Pool.length===0)s1Pool=shuffle([...ALL_Q]);
-  const q=s1Pool.pop();
+  if(s1Current>=s1Questions.length){s1Questions=shuffle([...ALL_Q]);s1Current=0;}
+  const q=s1Questions[s1Current];
   document.getElementById('s1Img').src=IMAGES[q.img];
   document.getElementById('s1Badge').textContent=NUMS[q.num-1]||q.num;
   document.getElementById('s1Question').innerHTML='<span class="qnum">'+(NUMS[q.num-1]||q.num)+'</span>　の運動方向は？';
-  document.getElementById('step1Screen').dataset.part=q.part;
-  document.getElementById('step1Screen').dataset.direction=q.direction;
   s1Total++;
   const pi=document.getElementById('s1PartInput'),di=document.getElementById('s1DirInput');
   pi.value='';di.value='';pi.disabled=false;di.disabled=false;
@@ -417,8 +415,8 @@ function showS1Q(){
   setTimeout(()=>pi.focus(),100);
 }
 function submitS1(){
-  const sc=document.getElementById('step1Screen');
-  const cPart=sc.dataset.part, cDir=sc.dataset.direction;
+  const q=s1Questions[s1Current];
+  const cPart=q.part, cDir=q.direction;
   const pi=document.getElementById('s1PartInput'),di=document.getElementById('s1DirInput');
   const pv=pi.value.trim(),dv=di.value.trim();
   if(!pv||!dv)return;
@@ -461,7 +459,7 @@ function submitS1(){
   }
   nb.style.display='block';updateDots();
 }
-function nextS1(){showS1Q();}
+function nextS1(){s1Current++;showS1Q();}
 
 function showClear(){
   launchConfetti();showScreen('clearScreen');
